@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { DatabaseSync } from 'node:sqlite';
+import { createRequire } from 'node:module';
 import pg from 'pg';
 import { 
   SEED_USERS, 
@@ -37,10 +37,7 @@ class DataStore {
     this.schemaPromise = null;
     this.database = null;
     this.pool = null;
-
-    if (process.env.VERCEL && !this.usesPostgres) {
-      throw new Error('DATABASE_URL must be configured for persistent Vercel deployments.');
-    }
+    this.ephemeral = false;
 
     if (this.usesPostgres) {
       this.pool = new pg.Pool({
@@ -53,7 +50,18 @@ class DataStore {
       return;
     }
 
+    if (process.env.VERCEL) {
+      // No DATABASE_URL on Vercel: keep the function bootable with in-memory state
+      // instead of crashing at import time (which would 500 every request).
+      // Writes are lost between invocations until a Postgres connection string is configured.
+      this.ephemeral = true;
+      console.error('[subsplit] DATABASE_URL is not set on Vercel — using ephemeral in-memory storage; data will not persist between requests.');
+      return;
+    }
+
     this.dbFilePath = this.resolveDbPath();
+    // Lazy-load so the file module graph boots on Node versions without the built-in sqlite module.
+    const { DatabaseSync } = createRequire(import.meta.url)('node:sqlite');
     this.database = new DatabaseSync(this.dbFilePath);
     this.database.exec(`
       CREATE TABLE IF NOT EXISTS app_state (
@@ -234,6 +242,7 @@ class DataStore {
   }
 
   saveToDisk() {
+    if (this.ephemeral) return; // in-memory mode: state lives for the process lifetime
     if (this.usesPostgres) {
       const context = this.requestStorage.getStore();
       if (!context) {
