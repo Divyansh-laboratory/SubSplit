@@ -1,25 +1,5 @@
 # SubSplit — Automated Recurring Micro-Escrow & Subscription Vault
 
-> **Web Stack Project Presentation – 2**  
-> **Scheduled Date:** 01/10/2026 (Thursday)  
-> **Team Members:**
-> - **DIVYANSH** — Team Lead & Backend Developer
-> - **ASHI YADEV** — Presenter & Team Manager
-> - **ASHUTOSH KUMAR** — UI Designer & Frontend Developer
-> - **ARYAN JAIN** — Content Writing & Planner
-
----
-
-## 🎯 Evaluation Rubrics Alignment Matrix
-
-| Rubric | Criteria | Implementation in SubSplit |
-| :--- | :--- | :--- |
-| **R1** | **Project Presentation & Demonstration** | Interactive **15-slide presentation deck** matching the presentation PDF, plus live functional software walkthrough mode with &gt;75% completed features. |
-| **R2** | **UI/UX Design** | Modern fintech/micro-escrow interface with deep navy (`#080f1d`) and electric teal branding, glassmorphism, responsive cards, micro-interactions, and visual status indicators. |
-| **R3** | **Subscription Automation** | Opt-in Gmail read-only billing detection with optional automatic management of eligible personal vaults, plus an opt-in Android SMS companion. Payments are never initiated automatically. |
-| **R4** | **Functional & Technical Implementation** | • **Pro-Rata Dynamic Splitting Engine**: `User Share = (User Usage / Total Group Usage) * Total Cost`<br>• **Slide 10 Failsafe Guardrails**: Defensive zero-division and missing telemetry fallback<br>• **Slide 8 State Machine & Auto-Default**: Deterministic transition with Standby Pool hot-swap<br>• **Transparent Digital Ledger**: Cryptographically audited receipts and transaction trail. |
-| **R5** | **Viva & Theoretical Rigor** | Built-in architectural diagrams, PostgreSQL relational schema viewer, Celery background worker terminal, and comprehensive evaluator Q&A cheat sheet. |
-
 ---
 
 ## 🚀 How to Run Locally
