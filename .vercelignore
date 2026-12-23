@@ -1,0 +1,6 @@
+/.env*
+/scratch/
+/scratch_extract.js
+/scratch_strings.txt
+/server/data/
+/tests/
