@@ -242,7 +242,9 @@ class DataStore {
   }
 
   saveToDisk() {
-    if (this.ephemeral) return; // in-memory mode: state lives for the process lifetime
+    if (this.ephemeral) {
+      throw new Error('Persistence disabled: DATABASE_URL not configured for Vercel.');
+    }
     if (this.usesPostgres) {
       const context = this.requestStorage.getStore();
       if (!context) {
